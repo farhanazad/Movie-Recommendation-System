@@ -1,4 +1,5 @@
 # 🎬 Movie Recommender System
+🔗 **Live demo:** https://farhan-movie-recommender.streamlit.app/
 
 A content-based movie recommendation web app built with **Streamlit**. Pick a movie and get similar movie suggestions, complete with posters and details fetched live from the **TMDB API**.
 
