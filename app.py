@@ -8,9 +8,6 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# ─────────────────────────────────────────────────────────────
-# Page config (must be the first Streamlit call)
-# ─────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Movie Recommender",
     page_icon="🎬",
@@ -18,22 +15,16 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# ─────────────────────────────────────────────────────────────
-# Constants
-# ─────────────────────────────────────────────────────────────
 BACKGROUND_IMAGE = "bg3.jpeg"
 TMDB_API_KEY = "8265bd1679663a7ea12ac168da84d2e8"  # TODO: move to st.secrets
 TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie/{}?api_key={}&language=en-US"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500/"
 PLACEHOLDER = "https://via.placeholder.com/300x450?text=No+Poster"
 
-PAGE_SIZE = 15        # movies added per "Show more" click
-SEARCH_LIMIT = 30     # max results shown while searching
+PAGE_SIZE = 15       
+SEARCH_LIMIT = 30     
 NUM_RECOMMENDATIONS = 5
 
-# ─────────────────────────────────────────────────────────────
-# Styling
-# ─────────────────────────────────────────────────────────────
 CSS_TEMPLATE = """
 <style>
 /* Background */
@@ -109,9 +100,6 @@ def set_background(filename: str) -> None:
     st.markdown(css, unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────────────────────
-# Data loading
-# ─────────────────────────────────────────────────────────────
 @st.cache_resource
 def load_data():
     with open("movie_dict.pkl", "rb") as f:
@@ -121,9 +109,6 @@ def load_data():
     return movies, similarity
 
 
-# ─────────────────────────────────────────────────────────────
-# Recommendation logic
-# ─────────────────────────────────────────────────────────────
 @st.cache_data(show_spinner=False)
 def fetch_poster(movie_id):
     """Return the TMDB poster URL for a movie, or None if unavailable."""
@@ -147,9 +132,6 @@ def recommend(title):
     return titles, posters
 
 
-# ─────────────────────────────────────────────────────────────
-# Session state & callbacks
-# ─────────────────────────────────────────────────────────────
 def init_state():
     st.session_state.setdefault("option", movies["title"].iloc[0])
     st.session_state.setdefault("limit", PAGE_SIZE)
@@ -169,9 +151,6 @@ def show_more():
     st.session_state.limit += PAGE_SIZE
 
 
-# ─────────────────────────────────────────────────────────────
-# UI components
-# ─────────────────────────────────────────────────────────────
 def render_movie_picker(option):
     """Dropdown-style picker with search, posters and pagination."""
     st.markdown(
@@ -254,10 +233,6 @@ def render_recommendations(option):
             st.image(poster or PLACEHOLDER)
             st.markdown(f":orange[**{title}**]")
 
-
-# ─────────────────────────────────────────────────────────────
-# App
-# ─────────────────────────────────────────────────────────────
 set_background(BACKGROUND_IMAGE)
 movies, similarity = load_data()
 init_state()
