@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 BACKGROUND_IMAGE = "bg3.jpeg"
-TMDB_API_KEY = "8265bd1679663a7ea12ac168da84d2e8"  # TODO: move to st.secrets
+TMDB_API_KEY =st.secrets["TMDB_API_KEY"]
 TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie/{}?api_key={}&language=en-US"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500/"
 PLACEHOLDER = "https://via.placeholder.com/300x450?text=No+Poster"
